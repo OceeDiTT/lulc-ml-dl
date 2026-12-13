@@ -1,0 +1,6 @@
+outputs/*
+!outputs/.gitkeep
+data/demo/
+__pycache__/
+.ipynb_checkpoints/
+*.pt

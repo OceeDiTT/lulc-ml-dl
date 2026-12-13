@@ -1,0 +1,46 @@
+# ---- Project configuration (edit for your own data) -------------------------------
+use_demo_data: true            # true = generate & use the synthetic scene in data/demo
+
+paths:
+  image_t1: data/demo/s2_t1.tif          # multiband stack, date 1
+  image_t2: data/demo/s2_t2.tif          # multiband stack, date 2 (same grid as t1)
+  training_t1: data/demo/training_t1.gpkg  # polygons/points with an integer class field
+  training_t2: data/demo/training_t2.gpkg
+  dense_labels_t1: data/demo/truth_t1.tif  # optional dense label raster (needed for DL)
+  change_labels: data/demo/change_truth.tif  # optional: 1 = no change, 2 = change, 0 = unlabelled
+  out_dir: outputs
+
+reflectance_scale: 10000       # Sentinel-2 L2A / Landsat C2 L2 need their own scaling (see README)
+reflectance_offset: 0.0        # S2 L2A processing baseline >= 04.00: -0.1 (i.e. BOA_ADD_OFFSET -1000 / 10000)
+pixel_size_m: 10
+band_map: {blue: 0, green: 1, red: 2, nir: 3, swir1: 4, swir2: 5}
+rgb_bands: [2, 1, 0]
+indices: [NDVI, MNDWI, NDBI, SAVI]
+
+class_field: class_id
+classes:                       # code: [name, colour]
+  1: [Water, "#1f78b4"]
+  2: [Forest, "#1b7837"]
+  3: [Cropland, "#d9ef8b"]
+  4: [Built-up, "#d73027"]
+  5: [Bare soil, "#bf9b6f"]
+
+ml:
+  models: [rf, svm, xgb, lgbm, knn]
+  max_samples_per_class: 3000
+  spatial_block_px: 64         # block size for spatial train/test split and grouped CV
+  test_size: 0.3
+  tune: true
+  tune_iter: 8
+
+dl:
+  arch: unet                   # unet | unetplusplus | deeplabv3plus | fpn | pspnet
+  encoder: resnet34
+  encoder_weights: imagenet    # or null to train from scratch
+  patch: 128                   # must be divisible by 32
+  stride: 64
+  batch_size: 16
+  epochs: 40
+  lr: 0.001
+  patience: 8
+  cd_model: siam_diff          # siam_diff | early_fusion

@@ -1,0 +1,22 @@
+name: lulc
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - scikit-image
+  - matplotlib
+  - seaborn
+  - pyyaml
+  - rasterio
+  - geopandas
+  - xgboost
+  - lightgbm
+  - jupyterlab
+  - pytest
+  - pip
+  - pip:
+      - torch            # or follow pytorch.org for a CUDA build
+      - segmentation-models-pytorch
