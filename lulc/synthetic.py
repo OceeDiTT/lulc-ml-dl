@@ -1,5 +1,5 @@
 """Synthetic bitemporal 6-band scene so every notebook runs end-to-end without downloads.
-Replace with your own data (see README) for real work."""
+Replace with real data (see README) for real work."""
 from __future__ import annotations
 
 import numpy as np
