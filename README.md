@@ -320,5 +320,3 @@ io.write_raster("lulc_map.tif", class_map, prof, dtype="uint8", nodata=0)
   common. The hybrid method in notebook 05 and the bitemporal networks in notebook 06 are designed to reduce this.
 
 - Overall accuracy, per-class user's and producer's accuracy, F1 and IoU are all provided.
-
-```
